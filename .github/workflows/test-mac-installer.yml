@@ -1,0 +1,28 @@
+name: test-mac-installer
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  install-only:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show macOS environment
+        run: |
+          sw_vers
+          uname -a
+          node --version || true
+          npm --version || true
+
+      - name: Run installer without provider configuration
+        run: |
+          chmod +x "./Claude_Code_DeepSeek_Install_Mac.sh"
+          printf "YES\n3\n" | "./Claude_Code_DeepSeek_Install_Mac.sh"
+
+      - name: Verify Claude Code command
+        run: |
+          claude --version
